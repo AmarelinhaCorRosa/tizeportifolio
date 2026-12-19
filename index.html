@@ -434,6 +434,70 @@ body.game-open{overflow:hidden}
 .nick-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin-top:14px}
 .nick-actions .gp-btn{width:100%}
 .nick-note{font-family:"VT323",monospace;font-size:1.12rem;color:#7a5230;line-height:1.3;margin:14px 0 0}
+
+/* emotes e chat simples: botaozinhos na lateral + caixinhas */
+.emote-btn,.chat-btn{position:absolute;right:12px;z-index:7;cursor:pointer;
+  width:62px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-family:"VT323",monospace;font-size:1.08rem;line-height:1;color:#3a2417;background:rgba(255,243,214,.96);
+  border:3px solid #4a2c1a;border-radius:14px;box-shadow:0 4px 0 #4a2c1a;padding:7px 4px}
+.emote-btn{top:calc(50% + 140px)}
+.chat-btn{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.emote-btn .emote-btn-ico,.chat-btn .chat-btn-ico{font-size:1.6rem;line-height:1.05}
+.emote-btn[aria-expanded="true"],.chat-btn[aria-expanded="true"]{background:#ffd9e6;border-color:#c93b4e}
+.emote-btn:active,.chat-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #4a2c1a}
+.chat-form{position:absolute;left:50%;transform:translateX(-50%);z-index:11;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:min(540px,calc(100% - 180px));color:#3a2417;background:#fff6df;
+  border:4px solid #4a2c1a;border-radius:12px;box-shadow:0 0 0 3px #c99a5b,0 18px 44px rgba(0,0,0,.5);
+  padding:12px}
+.chat-form[hidden]{display:none}
+.chat-row{display:flex;gap:8px;align-items:stretch}
+#chat-input{flex:1;min-width:0;font-family:"VT323",monospace;font-size:1.3rem;color:#3a2417;background:#fffdf4;
+  border:3px solid #c99a5b;border-radius:10px;padding:9px 13px;min-height:52px}
+#chat-input:focus{outline:3px solid #e85d8a;outline-offset:1px}
+.chat-send{flex:none;cursor:pointer;font-family:"VT323",monospace;font-size:1.25rem;color:#fff8e7;background:#c93b4e;
+  border:3px solid #4a2c1a;border-radius:10px;padding:9px 18px;min-height:52px;box-shadow:0 4px 0 #4a2c1a}
+.chat-send:active{transform:translateY(2px);box-shadow:0 2px 0 #4a2c1a}
+.chat-close{flex:none;width:48px;cursor:pointer;font-size:1.1rem;font-weight:800;color:#3a2417;background:#f2c894;
+  border:3px solid #4a2c1a;border-radius:10px;box-shadow:0 4px 0 #4a2c1a}
+.chat-form p{font-family:"VT323",monospace;font-size:1.05rem;color:#7a5230;line-height:1.2;text-align:center;margin:9px 0 0}
+.emote-picker{position:absolute;right:84px;top:50%;transform:translateY(-50%);z-index:11;
+  width:210px;max-width:calc(100% - 96px);max-height:calc(100% - 16px);overflow:auto;color:#3a2417;
+  background:#fff6df;border:4px solid #4a2c1a;border-radius:12px;
+  box-shadow:0 0 0 3px #c99a5b,0 18px 44px rgba(0,0,0,.5);padding:12px}
+.emote-picker[hidden]{display:none}
+.emote-picker h3{font-family:"Press Start 2P",monospace;font-size:.66rem;line-height:1.6;margin:0 0 10px;text-align:center}
+.emote-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.emote-grid button{min-height:58px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-family:"VT323",monospace;font-size:1rem;line-height:1.05;color:#3a2417;background:#fffdf4;
+  border:3px solid #e3c493;border-radius:10px;padding:6px 4px}
+.emote-grid button span{font-size:1.55rem;line-height:1.1}
+.emote-grid button:hover,.emote-grid button:active{background:#ffeef2;border-color:#c93b4e}
+.emote-picker p{font-family:"VT323",monospace;font-size:1.05rem;color:#7a5230;line-height:1.2;text-align:center;margin:10px 0 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:760px){
+  .emote-btn,.chat-btn{right:10px;width:58px;min-height:58px;font-size:1rem}
+  .emote-btn{top:calc(50% + 64px)}
+  .chat-btn{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .emote-btn .emote-btn-ico,.chat-btn .chat-btn-ico{font-size:1.45rem}
+  .emote-picker{right:76px;width:min(210px,calc(100% - 88px));padding:10px}
+  .emote-grid button{min-height:56px}
+  .chat-form{width:calc(100% - 20px);padding:10px;
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .chat-send{padding:9px 13px}
+  .chat-close{width:44px}
+}
+/* telinha baixa ou celular deitado: emotes empilham em cima do chat */
+@media (min-width:761px) and (max-height:560px){
+  .emote-btn{top:auto;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (pointer:coarse) and (max-height:500px){
+  .emote-btn{top:auto;right:10px;width:58px;min-height:58px;
+    bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .chat-btn{right:10px;width:58px;min-height:58px;
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (prefers-reduced-motion: reduce){.emote-btn,.chat-btn{transition:none}}
 @media (max-width:760px){
   .game-panel{right:12px;left:12px;width:auto;top:auto;bottom:12px;transform:none;max-height:76%;padding:16px 16px 18px}
   .game-hud{gap:7px;padding:8px 10px}
@@ -576,7 +640,7 @@ a,button{touch-action:manipulation}
   .game-dpad button{font-size:1.35rem;border-radius:12px}
   .game-prompt{font-size:1.22rem;padding:9px 14px;min-height:47px;white-space:normal;text-align:center;
     left:auto;right:12px;transform:none;max-width:calc(100vw - 216px);
-    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .basket-tab{padding:14px 10px;min-height:104px;font-size:1.12rem}
   .game-presence{top:60px;left:10px;font-size:1.05rem;padding:3px 11px}
   .nick-card{top:10px;transform:translateX(-50%);max-height:calc(100% - 20px);
@@ -675,6 +739,7 @@ a,button{touch-action:manipulation}
         <li>Cada coisinha tem seu cantinho: prateleira da geleia, parede de broches, estante do livro…</li>
         <li>A cestinha fica numa abinha do lado, com o total certinho</li>
         <li>E dá pra <strong>acariciar o gatinho</strong> dormindo no tapete 🐱</li>
+        <li>Manda <strong>emotes</strong> e <strong>mensagenzinhas no chat</strong> pra quem tá na salinha 😊💬</li>
         <li>No fim, fecha o pedido comigo no WhatsApp, igualzinho</li>
       </ul>
       <div class="hero-cta">
@@ -1023,7 +1088,7 @@ a,button{touch-action:manipulation}
     <button type="button" class="hud-btn" id="game-close" aria-label="Sair pra página">✕<span class="hud-label"> Sair pra página</span></button>
   </div>
   <div class="game-stage" id="game-stage">
-    <canvas id="game-canvas" role="img" aria-label="Interior da minha lojinha em pixel art. Usa as setinhas, o WASD, o controle na tela ou toca no chão pra andar. Toca no gatinho dormindo no tapete pra acariciar ele."></canvas>
+    <canvas id="game-canvas" role="img" aria-label="Interior da minha lojinha em pixel art. Usa as setinhas, o WASD, o controle na tela ou toca no chão pra andar. Toca no gatinho dormindo no tapete pra acariciar ele. Usa o botão Emotes pra mandar coração, dinheirinho, oi, tchau, choro ou feliz, e o botão Chat pra mandar uma mensagenzinha pra quem tá na salinha."></canvas>
     <div class="game-hotbar" role="group" aria-label="Ir direto pra um cantinho da lojinha">
       <button type="button" data-goto="geleia" title="Prateleira da geleia" aria-label="Ir pra prateleira da geleia">🍎</button>
       <button type="button" data-goto="broches" title="Parede de broches" aria-label="Ir pra parede de broches">📌</button>
@@ -1035,8 +1100,32 @@ a,button{touch-action:manipulation}
     </div>
     <p class="game-presence" id="game-presence" role="status">👥 só você por aqui agora</p>
     <button type="button" class="basket-tab" id="basket-tab" aria-label="Abrir minha cestinha">🧺 <span class="basket-tab-label">minha cesta</span> <span class="badge-n" id="basket-tab-count">0</span></button>
+    <button type="button" class="emote-btn" id="emote-btn" aria-haspopup="true" aria-expanded="false" aria-controls="emote-picker" aria-label="Abrir os emotes pra mandar pra quem tá na salinha"><span class="emote-btn-ico" aria-hidden="true">😊</span><span>Emotes</span></button>
+    <div class="emote-picker" id="emote-picker" hidden role="group" aria-label="Escolhe um emote pra mandar">
+      <h3>MANDA UM EMOTE</h3>
+      <div class="emote-grid">
+        <button type="button" data-emote="coracao" aria-label="Mandar coração"><span aria-hidden="true">❤️</span>Coração</button>
+        <button type="button" data-emote="dinheiro" aria-label="Mandar dinheirinho"><span aria-hidden="true">💰</span>Dinheiro</button>
+        <button type="button" data-emote="oi" aria-label="Mandar oi com a mãozinha"><span aria-hidden="true">👋</span>Oi!</button>
+        <button type="button" data-emote="tchau" aria-label="Mandar tchau com a mãozinha"><span aria-hidden="true">👋</span>Tchau!</button>
+        <button type="button" data-emote="choro" aria-label="Mandar choro"><span aria-hidden="true">😭</span>Choro</button>
+        <button type="button" data-emote="feliz" aria-label="Mandar feliz"><span aria-hidden="true">😊</span>Feliz</button>
+      </div>
+      <p>todo mundo na salinha vê 💛</p>
+    </div>
+    <button type="button" class="chat-btn" id="chat-btn" aria-expanded="false" aria-controls="chat-form" aria-label="Abrir o chat pra mandar uma mensagenzinha pra quem tá na salinha"><span class="chat-btn-ico" aria-hidden="true">💬</span><span>Chat</span></button>
+    <form class="chat-form" id="chat-form" hidden aria-label="Mandar uma mensagenzinha pra quem tá na salinha">
+      <div class="chat-row">
+        <label class="sr-only" for="chat-input">Sua mensagenzinha</label>
+        <input id="chat-input" type="text" maxlength="60" autocomplete="off" enterkeyhint="send" placeholder="Escreve…">
+        <button type="submit" class="chat-send">Enviar 💬</button>
+        <button type="button" class="chat-close" id="chat-close" aria-label="Fechar o chat">×</button>
+      </div>
+      <p>balãozinho em cima do seu bonequinho · some em alguns segundinhos, sem guardar 💛</p>
+    </form>
+    <p class="sr-only" id="game-live" role="status" aria-live="polite"></p>
     <button type="button" class="game-prompt" id="game-prompt" hidden></button>
-    <p class="game-hint">toca no chão pra andar · WASD ou setinhas · <strong>E</strong> pra olhar o cantinho ou acariciar o gatinho 🐱 · <strong>B</strong> pra cestinha</p>
+    <p class="game-hint">toca no chão pra andar · WASD/setinhas · <strong>E</strong> olhar/acariciar 🐱 · <strong>B</strong> cestinha · <strong>1–6</strong> emotes 😊</p>
     <div class="game-dpad" aria-label="Controle pra andar">
       <button type="button" class="dp-u" data-dir="up" aria-label="Andar pra cima">▲</button>
       <button type="button" class="dp-l" data-dir="left" aria-label="Andar pra esquerda">◀</button>
@@ -1476,6 +1565,12 @@ a,button{touch-action:manipulation}
   var nickInput = document.getElementById('nick-input');
   var nickLabel = document.getElementById('game-nick-label');
   var presenceEl = document.getElementById('game-presence');
+  var emoteBtn = document.getElementById('emote-btn');
+  var emotePicker = document.getElementById('emote-picker');
+  var chatBtn = document.getElementById('chat-btn');
+  var chatForm = document.getElementById('chat-form');
+  var chatInput = document.getElementById('chat-input');
+  var liveEl = document.getElementById('game-live');
   var ctx = canvas.getContext('2d');
   var pctx = preview ? preview.getContext('2d') : null;
 
@@ -1521,7 +1616,8 @@ a,button{touch-action:manipulation}
   /* ===== multiplayer simples: nick + bonequinhos andando =====
      Sem conta, sem senha, sem recompensa: o nick so vive enquanto a pessoa ta na salinha.
      O servidorzinho no Render (plano gratis) repassa cada JSON pros outros clientes
-     (join/state/pet/leave), entao gente de outros celulares se ve andando ao vivo.
+     (join/state/pet/emote/chat/leave), entao gente de outros celulares se ve andando
+     ao vivo e ve os emotes e as mensagenzinhas uns dos outros, igual ao carinho no gatinho.
      BroadcastChannel continua como reforco entre abas do mesmo aparelho.
      No plano gratis o servidor dorme apos ~15 min parado: a primeira entrada pode
      levar cerca de 1 minuto pra ele acordar (avisado no cartao do nick e na presenca). */
@@ -1533,6 +1629,114 @@ a,button{touch-action:manipulation}
   var presenceOnline = false; /* servidorzinho respondeu? (acordar pode levar ~1 min) */
   var lastSentAt = 0, lastSentKey = '';
 
+  /* emotes simples: balaozinho em cima do bonequinho de quem mandou.
+     So ids desta listinha sao aceitos da rede, nada de texto livre. */
+  var EMOTES = {
+    coracao:  { icon:'❤️', label:'coração',    particle:'♥',  particleColor:'#e85d8a' },
+    dinheiro: { icon:'💰', label:'dinheirinho', particle:'🪙' },
+    oi:       { icon:'👋', label:'oi',          bubble:'Oi!',    wave:true },
+    tchau:    { icon:'👋', label:'tchau',       bubble:'Tchau!', wave:true },
+    choro:    { icon:'😭', label:'choro',       particle:'💧' },
+    feliz:    { icon:'😊', label:'feliz',       particle:'✨' }
+  };
+  var EMOTE_ORDER = ['coracao', 'dinheiro', 'oi', 'tchau', 'choro', 'feliz'];
+  var myEmote = null, myEmoteSeq = 0, lastEmoteAt = 0;
+  var emoteParticles = [];
+  function activeEmote(emote){
+    return (emote && EMOTES[emote.id] && performance.now() < emote.until) ? emote : null;
+  }
+  function spawnEmoteParticles(x, y, id, now){
+    var def = EMOTES[id];
+    if (!def || !def.particle) return;
+    var n = reduced ? 3 : 6;
+    for (var i = 0; i < n; i++){
+      emoteParticles.push({
+        char:def.particle, color:def.particleColor || '',
+        x:x - 26 + Math.random() * 52, y:y - 56 - Math.random() * 14,
+        born:now, delay:Math.random() * 220, life:1150 + Math.random() * 500,
+        drift:(Math.random() - 0.5) * 30, size:15 + Math.random() * 10
+      });
+    }
+    if (emoteParticles.length > 60) emoteParticles = emoteParticles.slice(-60);
+  }
+  function makeEmote(id, x, y){
+    var now = performance.now();
+    spawnEmoteParticles(x, y, id, now);
+    return { id:id, born:now, until:now + 2600 };
+  }
+  function announceEmote(who, id){
+    if (liveEl) liveEl.textContent = who + ' mandou emote de ' + EMOTES[id].label;
+  }
+  function closeEmotePicker(){
+    if (emotePicker && !emotePicker.hidden){
+      emotePicker.hidden = true;
+      emoteBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  function sendEmote(id){
+    if (!EMOTES[id]) return;
+    if (!nickChosen){ closeEmotePicker(); showNickCard(); return; }
+    var now = performance.now();
+    if (now - lastEmoteAt < 750) return; /* sem spam de balaozinho */
+    lastEmoteAt = now;
+    myEmoteSeq++;
+    myEmote = makeEmote(id, player.x, player.y);
+    closeEmotePicker();
+    closeChatForm();
+    sendPresence('emote', true);
+    announceEmote('Você', id);
+    sfx(id === 'dinheiro' ? 'coin' : (id === 'feliz' || id === 'coracao') ? 'add' : 'pop');
+    emoteBtn.focus({ preventScroll:true });
+  }
+
+  /* chat escrito simples: mensagenzinha curta no balaozinho, sem guardar
+     historico nenhum — some sozinha depois de alguns segundinhos */
+  var CHAT_MAX = 60;
+  var myChat = null, myChatSeq = 0, lastChatAt = 0;
+  function cleanChat(s){
+    return String(s || '').replace(/\s+/g, ' ').trim().slice(0, CHAT_MAX);
+  }
+  function activeChat(chat){
+    return (chat && chat.text && performance.now() < chat.until) ? chat : null;
+  }
+  function makeChat(text){
+    var now = performance.now();
+    /* mensagenzinha maior fica um tiquinho mais tempo pra dar pra ler */
+    return { text:text, born:now, until:now + Math.min(7000, 3800 + text.length * 45) };
+  }
+  function closeChatForm(){
+    if (chatForm && !chatForm.hidden){
+      chatForm.hidden = true;
+      chatBtn.setAttribute('aria-expanded', 'false');
+      if (document.activeElement === chatInput) chatInput.blur();
+    }
+  }
+  function openChatForm(){
+    if (!nickCard.hidden) return;
+    closeEmotePicker();
+    closePanel(); closeBasket();
+    keys = {}; dpad = {};
+    chatForm.hidden = false;
+    chatBtn.setAttribute('aria-expanded', 'true');
+    window.setTimeout(function(){ chatInput.focus({ preventScroll:true }); }, 30);
+  }
+  function sendChat(){
+    var text = cleanChat(chatInput.value);
+    if (!text){ chatInput.focus({ preventScroll:true }); return; }
+    if (!nickChosen){ closeChatForm(); showNickCard(); return; }
+    var now = performance.now();
+    if (now - lastChatAt < 900) return; /* sem spam de balaozinho */
+    lastChatAt = now;
+    myChatSeq++;
+    myChat = makeChat(text);
+    chatInput.value = '';
+    closeChatForm();
+    sendPresence('chat', true);
+    if (liveEl) liveEl.textContent = 'Você: ' + text;
+    sfx('add');
+    chatBtn.focus({ preventScroll:true });
+  }
+
   function cleanNick(s){ return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 16); }
   function randomNick(){
     var names = ['Gatinho', 'Estrelinha', 'Capivara', 'Brochinho', 'Florzinha', 'Visitante'];
@@ -1541,7 +1745,7 @@ a,button{touch-action:manipulation}
   function sendPresence(type, force){
     if (!nickChosen && type !== 'leave') return;
     var now = performance.now();
-    var key = [Math.round(player.x), Math.round(player.y), player.dir, player.moving, outfit, myNick].join('|');
+    var key = [Math.round(player.x), Math.round(player.y), player.dir, player.moving, outfit, myNick, myEmoteSeq, myChatSeq].join('|');
     if (!force && type === 'state'){
       if (now - lastSentAt < 110) return;
       if (key === lastSentKey && now - lastSentAt < 900) return;
@@ -1549,7 +1753,9 @@ a,button{touch-action:manipulation}
     lastSentAt = now; lastSentKey = key;
     var msg = { type:type, id:myId, nick:myNick, outfit:outfit,
       x:Math.round(player.x), y:Math.round(player.y), dir:player.dir,
-      moving:!!player.moving, phrase:catPhrase };
+      moving:!!player.moving, phrase:catPhrase,
+      emote:activeEmote(myEmote) ? myEmote.id : '', emoteSeq:myEmoteSeq,
+      chat:activeChat(myChat) ? myChat.text : '', chatSeq:myChatSeq };
     if (presenceChannel){ try { presenceChannel.postMessage(msg); } catch (e) {} }
     if (presenceSocket && presenceSocket.readyState === 1){
       try { presenceSocket.send(JSON.stringify(msg)); } catch (e) {}
@@ -1575,9 +1781,9 @@ a,button{touch-action:manipulation}
       spawnHearts(performance.now());
       return;
     }
-    if (msg.type !== 'join' && msg.type !== 'state') return;
+    if (msg.type !== 'join' && msg.type !== 'state' && msg.type !== 'emote' && msg.type !== 'chat') return;
     var isNew = !peers[msg.id];
-    var peer = peers[msg.id] || { x:0, y:0, phase:0 };
+    var peer = peers[msg.id] || { x:0, y:0, phase:0, emote:null, emoteSeq:0, chat:null, chatSeq:0 };
     peer.nick = cleanNick(msg.nick) || 'visitante';
     peer.outfit = Math.max(0, Math.min(OUTFITS.length - 1, msg.outfit | 0));
     peer.tx = clamp(+msg.x || 480, 72, 888);
@@ -1588,6 +1794,25 @@ a,button{touch-action:manipulation}
     peer.lastSeen = performance.now();
     peers[msg.id] = peer;
     if (isNew || Object.keys(peers).length === 1) updatePresenceUI();
+    /* emote do coleguinha: o seq evita repetir o mesmo balaozinho
+       quando ele chega pelo servidorzinho e pela outra aba ao mesmo tempo,
+       e o state tambem carrega o emote pra quem acabou de entrar ver */
+    var emoteId = EMOTES[msg.emote] ? msg.emote : '';
+    var emoteSeq = +msg.emoteSeq || 0;
+    if (emoteId && emoteSeq && emoteSeq !== peer.emoteSeq){
+      peer.emoteSeq = emoteSeq;
+      peer.emote = makeEmote(emoteId, peer.x, peer.y);
+      announceEmote(peer.nick, emoteId);
+    }
+    /* mensagenzinha do coleguinha: cortadinha no tamanho e so no balaozinho,
+       sem guardar em lugar nenhum (o seq evita repetir a mesma mensagem) */
+    var chatText = cleanChat(msg.chat);
+    var chatSeq = +msg.chatSeq || 0;
+    if (chatText && chatSeq && chatSeq !== peer.chatSeq){
+      peer.chatSeq = chatSeq;
+      peer.chat = makeChat(chatText);
+      if (liveEl) liveEl.textContent = peer.nick + ': ' + chatText;
+    }
     if (msg.type === 'join') sendPresence('state', true); /* me apresento de volta */
   }
   function connectPresenceSocket(){
@@ -1646,6 +1871,8 @@ a,button{touch-action:manipulation}
     drawPerson(c, cv.width / 2, 92, OUTFITS[outfit], 'down', false, 0, false, false, false, 0);
   }
   function showNickCard(){
+    closeEmotePicker();
+    closeChatForm();
     nickInput.value = myNick;
     document.getElementById('nick-enter').textContent =
       nickChosen ? 'Voltar pra salinha ▶' : 'Entrar na lojinha ▶';
@@ -1805,6 +2032,8 @@ a,button{touch-action:manipulation}
   }
   function gotoStation(id){
     if (!nickCard.hidden) return;
+    closeEmotePicker();
+    closeChatForm();
     closePanel(); closeBasket();
     if (id === 'gatinho'){
       var dCat = Math.hypot(CAT.arrive[0] - player.x, CAT.arrive[1] - player.y);
@@ -2304,6 +2533,99 @@ a,button{touch-action:manipulation}
     c.fillText(nick, bx + w / 2, by + h / 2 + 1);
   }
 
+  /* casquinha do balaozinho (emote e chat): entra com um pulinho e some suave */
+  function drawBubbleShell(c, bx, by, w, h, tx, born, until, content){
+    var now = performance.now();
+    var age = now - born, remain = until - now;
+    var scale = 1;
+    if (!reduced && age < 220){
+      var k = age / 220;
+      scale = 0.65 + 0.35 * (1 - Math.pow(1 - k, 3)) + Math.sin(k * Math.PI) * 0.08;
+    }
+    c.save();
+    c.globalAlpha = remain < 350 ? Math.max(0, remain / 350) : 1;
+    c.translate(bx + w / 2, by + h / 2);
+    c.scale(scale, scale);
+    c.translate(-(bx + w / 2), -(by + h / 2));
+    /* rabinho do balaozinho apontando pro bonequinho */
+    c.fillStyle = '#c93b4e';
+    c.beginPath(); c.moveTo(tx - 10, by + h - 4); c.lineTo(tx + 10, by + h - 4); c.lineTo(tx, by + h + 14); c.closePath(); c.fill();
+    RR(c, bx, by, w, h, 12, '#c93b4e');
+    RR(c, bx + 3, by + 3, w - 6, h - 6, 9, '#fffdf4');
+    c.fillStyle = '#fffdf4';
+    c.beginPath(); c.moveTo(tx - 6, by + h - 5); c.lineTo(tx + 6, by + h - 5); c.lineTo(tx, by + h + 8); c.closePath(); c.fill();
+    content();
+    c.restore();
+  }
+  function drawChatBubble(c, x, y, chat){
+    if (!activeChat(chat)) return null;
+    var age = performance.now() - chat.born;
+    var bob = reduced ? 0 : Math.sin(age / 280) * 2.5;
+    c.font = '22px VT323, monospace';
+    /* quebra a mensagenzinha em linhazinhas pra caber no balaozinho
+       (palavra compridona sem espaco tambem e cortada pra nao vazar) */
+    var words = [];
+    chat.text.split(' ').forEach(function(word){
+      while (c.measureText(word).width > 196 && word.length > 1){
+        var cut = word.length - 1;
+        while (cut > 1 && c.measureText(word.slice(0, cut)).width > 196) cut--;
+        words.push(word.slice(0, cut));
+        word = word.slice(cut);
+      }
+      words.push(word);
+    });
+    var lines = [], line = '';
+    words.forEach(function(word){
+      var test = line ? line + ' ' + word : word;
+      if (c.measureText(test).width > 196 && line){ lines.push(line); line = word; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    lines = lines.slice(0, 5);
+    var textW = 0;
+    lines.forEach(function(l){ textW = Math.max(textW, c.measureText(l).width); });
+    var w = Math.max(64, textW + 28), h = lines.length * 24 + 20;
+    var bx = clamp(x - w / 2, 52, VW - w - 52);
+    var by = Math.max(36, y - 96 - h + bob); /* em cima da plaquinha do nick */
+    var tx = clamp(x, bx + 16, bx + w - 16);
+    drawBubbleShell(c, bx, by, w, h, tx, chat.born, chat.until, function(){
+      c.fillStyle = '#3a2417';
+      c.font = '22px VT323, monospace';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      lines.forEach(function(l, i){
+        c.fillText(l, bx + w / 2, by + 22 + i * 24);
+      });
+    });
+    return by;
+  }
+  function drawEmoteBubble(c, x, y, emote, baseY){
+    if (!activeEmote(emote)) return;
+    var def = EMOTES[emote.id];
+    var age = performance.now() - emote.born;
+    var bob = reduced ? 0 : Math.sin(age / 280) * 2.5;
+    c.font = '24px VT323, monospace';
+    var textW = def.bubble ? c.measureText(def.bubble).width + 8 : 0;
+    var w = 56 + textW, h = 46;
+    var bx = clamp(x - w / 2, 52, VW - w - 52);
+    /* em cima da plaquinha do nick, ou em cima do balaozinho do chat */
+    var by = Math.max(36, (baseY || y - 84) - h - 12 + bob);
+    var tx = clamp(x, bx + 16, bx + w - 16);
+    drawBubbleShell(c, bx, by, w, h, tx, emote.born, emote.until, function(){
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '30px "Nunito", sans-serif';
+      c.fillText(def.icon, def.bubble ? bx + 29 : bx + w / 2, by + h / 2 + 1);
+      if (def.bubble){
+        c.fillStyle = '#3a2417';
+        c.font = '24px VT323, monospace';
+        c.fillText(def.bubble, bx + 56 + textW / 2 - 4, by + h / 2 + 1);
+      }
+    });
+  }
+  function drawPersonBubbles(c, x, y, emote, chat){
+    var chatTop = drawChatBubble(c, x, y, chat);
+    drawEmoteBubble(c, x, y, emote, chatTop ? chatTop - 4 : y - 84);
+  }
+
   function drawScene(c, t){
     drawRoom(c, t);
     /* destaque do cantinho perto / sob o mouse */
@@ -2326,13 +2648,15 @@ a,button{touch-action:manipulation}
     items.push({ y: 572, fn: function(){ drawDecor(c, t); } });
     items.push({ y: CAT.y + 20, fn: function(){ drawCat(c, t); } });
     items.push({ y: player.y + 30, fn: function(){
-      drawPerson(c, player.x, player.y, OUTFITS[outfit], player.dir, player.moving, t, false, false, performance.now() < petUntil, player.phase);
+      var myWave = !!(activeEmote(myEmote) && EMOTES[myEmote.id].wave);
+      drawPerson(c, player.x, player.y, OUTFITS[outfit], player.dir, player.moving, t, false, myWave, performance.now() < petUntil, player.phase);
       if (gameOpen && nickChosen) drawNickTag(c, player.x, player.y, myNick, true);
     }});
     if (gameOpen) Object.keys(peers).forEach(function(id){
       var peer = peers[id];
       items.push({ y: peer.y + 30, fn: function(){
-        drawPerson(c, peer.x, peer.y, OUTFITS[peer.outfit], peer.dir, peer.moving, t, false, false, false, peer.phase);
+        var peerWave = !!(activeEmote(peer.emote) && EMOTES[peer.emote.id].wave);
+        drawPerson(c, peer.x, peer.y, OUTFITS[peer.outfit], peer.dir, peer.moving, t, false, peerWave, false, peer.phase);
         drawNickTag(c, peer.x, peer.y, peer.nick, false);
       }});
     });
@@ -2395,6 +2719,24 @@ a,button{touch-action:manipulation}
       c.font = '700 ' + Math.round(h.size) + 'px "Nunito", sans-serif';
       c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText('♥', hx2, hy2);
+      c.restore();
+    });
+
+    /* balaozinhos de emote e de chat em cima dos bonequinhos */
+    if (gameOpen && nickChosen) drawPersonBubbles(c, player.x, player.y, myEmote, myChat);
+    if (gameOpen) Object.keys(peers).forEach(function(id){
+      drawPersonBubbles(c, peers[id].x, peers[id].y, peers[id].emote, peers[id].chat);
+    });
+    emoteParticles = emoteParticles.filter(function(pt){ return catNow - pt.born - pt.delay < pt.life; });
+    emoteParticles.forEach(function(pt){
+      var age = (catNow - pt.born - pt.delay) / pt.life;
+      if (age < 0) return;
+      c.save();
+      c.globalAlpha = Math.sin(Math.PI * Math.min(1, age)) * 0.95;
+      if (pt.color) c.fillStyle = pt.color;
+      c.font = '700 ' + Math.round(pt.size) + 'px "Nunito", sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(pt.char, pt.x + pt.drift * age, pt.y - age * (reduced ? 12 : 48));
       c.restore();
     });
 
@@ -2602,6 +2944,8 @@ a,button{touch-action:manipulation}
     if (closeGameBtn) closeGameBtn.addEventListener('click', closeGame);
   }
   function openStation(id){
+    closeEmotePicker();
+    closeChatForm();
     panelId = id;
     pendingStation = null;
     closeBasket();
@@ -2660,6 +3004,8 @@ a,button{touch-action:manipulation}
     });
   }
   function openBasket(){
+    closeEmotePicker();
+    closeChatForm();
     renderBasket();
     drawer.classList.add('open');
     document.getElementById('basket-tab').style.display = 'none';
@@ -2774,6 +3120,9 @@ a,button{touch-action:manipulation}
     sendPresence('leave', true);
     peers = {}; updatePresenceUI();
     hideNickCard();
+    closeEmotePicker();
+    closeChatForm();
+    myEmote = null; myChat = null; emoteParticles = [];
     gameOpen = false;
     overlay.hidden = true;
     document.body.classList.remove('game-open');
@@ -2837,6 +3186,32 @@ a,button{touch-action:manipulation}
   document.querySelectorAll('[data-goto]').forEach(function(btn){
     btn.addEventListener('click', function(){ gotoStation(btn.getAttribute('data-goto')); });
   });
+  emoteBtn.addEventListener('click', function(){
+    if (!nickCard.hidden) return;
+    if (emotePicker.hidden){
+      closeChatForm();
+      closePanel(); closeBasket();
+      emotePicker.hidden = false;
+      emoteBtn.setAttribute('aria-expanded', 'true');
+      sfx('pop');
+    } else closeEmotePicker();
+  });
+  emotePicker.querySelectorAll('[data-emote]').forEach(function(btn){
+    btn.addEventListener('click', function(){ sendEmote(btn.getAttribute('data-emote')); });
+  });
+  chatBtn.addEventListener('click', function(){
+    if (!nickCard.hidden) return;
+    if (chatForm.hidden){ openChatForm(); sfx('pop'); }
+    else closeChatForm();
+  });
+  chatForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    sendChat();
+  });
+  document.getElementById('chat-close').addEventListener('click', function(){
+    closeChatForm();
+    chatBtn.focus({ preventScroll:true });
+  });
   promptBtn.addEventListener('click', function(){
     if (nearCat) petCat();
     else if (nearStation) openStation(nearStation.id);
@@ -2873,6 +3248,8 @@ a,button{touch-action:manipulation}
   }
   canvas.addEventListener('pointerdown', function(e){
     if (!nickCard.hidden) return;
+    closeEmotePicker();
+    closeChatForm();
     var p = canvasPoint(e);
     if (!p) return;
     closePanel(); closeBasket();
@@ -2906,15 +3283,24 @@ a,button{touch-action:manipulation}
         } else closeGame();
         return;
       }
+      if (!chatForm.hidden){
+        closeChatForm();
+        chatBtn.focus({ preventScroll:true });
+        return;
+      }
       if (typing){ document.activeElement.blur(); return; }
-      if (panelId) closePanel();
+      if (!emotePicker.hidden) closeEmotePicker();
+      else if (panelId) closePanel();
       else if (drawer.classList.contains('open')) closeBasket();
       else closeGame();
       return;
     }
     if (typing) return;
     if (!nickCard.hidden) return;
-    if (KEYMAP[e.key]){
+    if (/^[1-6]$/.test(e.key) && !panelId && !drawer.classList.contains('open')){
+      sendEmote(EMOTE_ORDER[+e.key - 1]);
+      e.preventDefault();
+    } else if (KEYMAP[e.key]){
       keys[KEYMAP[e.key]] = true;
       e.preventDefault();
     } else if ((e.key === 'e' || e.key === 'E' || e.key === 'Enter') && (nearStation || nearCat) && !panelId){
