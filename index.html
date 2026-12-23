@@ -235,6 +235,17 @@ figure{margin:0}
 .total-bar .spacer{flex:1}
 .copy-feedback{font-weight:800;color:var(--green);min-height:1.4em;margin:12px 2px 0}
 .order-note{color:var(--ink-soft);font-size:.94rem;margin:6px 2px 0}
+.gift-row{background:var(--pink-soft);border:2px dashed var(--pink);border-radius:22px;padding:16px;margin-top:16px}
+.gift-row .info span{display:block;line-height:1.45}
+.gift-hint{color:var(--ink-soft);font-weight:700;font-size:.9rem;margin:8px 0 0}
+.gift-toggle{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px;border:2px solid var(--pink);border-radius:999px;background:var(--card);color:var(--ink);font-family:"Baloo 2",sans-serif;font-weight:800;cursor:pointer;white-space:nowrap}
+.gift-toggle input{width:24px;height:24px;margin:0;accent-color:var(--pink);cursor:pointer;flex:none}
+.gift-toggle:has(input:checked){background:var(--pink);color:#fff}
+.gift-toggle:has(input:disabled){opacity:.55;cursor:default}
+.gift-toggle:has(input:focus-visible){outline:3px solid var(--lilac-deep);outline-offset:3px}
+@media (prefers-color-scheme: dark){.gift-toggle:has(input:checked){color:#3a0f22}}
+.basket-gift-btn{min-height:44px;padding:9px 14px;border:2px solid #c93b4e;border-radius:999px;background:#fff;color:#c93b4e;font-family:"Nunito",sans-serif;font-weight:800;cursor:pointer;flex:none}
+.basket-gift-btn[aria-pressed="true"]{background:#c93b4e;color:#fff8e7}
 
 /* about */
 .journey{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
@@ -788,6 +799,7 @@ a,button{touch-action:manipulation}
   <div class="shelf" aria-label="O que eu vendo aqui">
     <a href="#geleia"><span class="ico">🍎</span><h3>Minha geleia de maçã</h3><p>eu faço em casa, fresquinha · <span class="from">R$ 15</span></p></a>
     <a href="#broches"><span class="ico">📌</span><h3>Meus broches</h3><p>pronta entrega · <span class="from">R$ 12 cada · 2 por R$ 20</span></p></a>
+    <a href="#pedido"><span class="ico">🎁</span><h3>Meu empacotamento de presente</h3><p>eu embalo com lacinho e cartãozinho escrito à mão · <span class="from">+ R$ 5</span></p></a>
     <a href="#livro"><span class="ico">📖</span><h3>Meu livro da Alice</h3><p>eu escrevi, vem conhecer</p></a>
     <a href="#ponto-cruz"><span class="ico">🧵</span><h3>Meu ponto cruz</h3><p>só pronta entrega</p></a>
     <a href="#/arquitetura"><span class="ico">🏛️</span><h3>Minha arquitetura</h3><p>abre minha página só de arquitetura</p></a>
@@ -911,6 +923,16 @@ a,button{touch-action:manipulation}
           <p class="picked-empty" id="picked-empty">Nenhum broche escolhido ainda — <a href="#broches">escolhe lá em cima</a> 📌</p>
         </div>
         <div class="line-total" id="t-broche">R$ 0</div>
+      </div>
+
+      <div class="row gift-row">
+        <div class="info">
+          <strong>🎁 Meu empacotamento de presente</strong>
+          <span>Eu embalo sua geleia ou seu broche numa caixinha ou saquinho bonito, com lacinho e um cartãozinho escrito à mão. Só embalo quando você pede, prontinho pra presentear 💛</span>
+          <p class="gift-hint" id="gift-hint">Escolhe uma geleia ou um broche primeiro pra eu poder embalar 🎁</p>
+        </div>
+        <label class="gift-toggle"><input type="checkbox" id="gift-wrap" disabled><span>Quero embalar</span></label>
+        <div class="line-total" id="t-presente">R$ 0</div>
       </div>
 
       <div class="total-bar">
@@ -1238,7 +1260,7 @@ a,button{touch-action:manipulation}
 <script>
 (function(){
   var WA = '5511971834426';
-  var PRICE_GELEIA = 15, PRICE_BROCHE = 12, PRICE_BROCHE_PAIR = 20;
+  var PRICE_GELEIA = 15, PRICE_BROCHE = 12, PRICE_BROCHE_PAIR = 20, PRICE_PRESENTE = 5;
   function brocheTotal(n){ return Math.floor(n / 2) * PRICE_BROCHE_PAIR + (n % 2) * PRICE_BROCHE; }
   /* nome, categoria, imagem ('' = sem foto), disponivel */
   var BROCHES = [
@@ -1322,6 +1344,7 @@ a,button{touch-action:manipulation}
 
   var geleia = 0;
   var pessego = 0;
+  var presente = false;
   var picked = {}; /* index -> true */
   var pedidoVisible = false;
   var archView = false;
@@ -1418,8 +1441,14 @@ a,button{touch-action:manipulation}
   function pickedList(){
     return Object.keys(picked).map(Number).sort(function(a,b){ return a-b; });
   }
-  function total(){
+  function productCount(){
+    return geleia + pessego + pickedList().length;
+  }
+  function productTotal(){
     return (geleia + pessego) * PRICE_GELEIA + brocheTotal(pickedList().length);
+  }
+  function total(){
+    return productTotal() + (presente && productCount() > 0 ? PRICE_PRESENTE : 0);
   }
   function message(){
     var lines = ['Oi, Tize! 💛 Vim pela Lojinha da Tize e quero fazer um pedido:'];
@@ -1431,6 +1460,7 @@ a,button{touch-action:manipulation}
       list.forEach(function(i){ lines.push('• ' + BROCHES[i][0]); });
       lines.push('Subtotal dos broches: ' + money(brocheTotal(list.length)));
     }
+    if (presente && productCount() > 0) lines.push('🎁 Empacotamento de presente (caixinha ou saquinho bonito, com lacinho e cartãozinho escrito à mão) — ' + money(PRICE_PRESENTE));
     lines.push('Total: ' + money(total()));
     lines.push('Pode separar pra mim?');
     return lines.join('\n');
@@ -1456,6 +1486,12 @@ a,button{touch-action:manipulation}
     } else {
       comboNote.hidden = true;
     }
+    if (productCount() === 0) presente = false;
+    var giftWrap = document.getElementById('gift-wrap');
+    giftWrap.checked = presente;
+    giftWrap.disabled = productCount() === 0;
+    document.getElementById('gift-hint').hidden = productCount() > 0;
+    document.getElementById('t-presente').textContent = money(presente ? PRICE_PRESENTE : 0);
     document.getElementById('total').textContent = money(total());
 
     var box = document.getElementById('picked');
@@ -1475,7 +1511,7 @@ a,button{touch-action:manipulation}
     });
     document.getElementById('picked-empty').style.display = list.length ? 'none' : '';
 
-    var has = total() > 0;
+    var has = productCount() > 0;
     sendBtn.href = has ? waLink(message()) : '#pedido';
     sendBtn.setAttribute('aria-disabled', has ? 'false' : 'true');
 
@@ -1510,8 +1546,13 @@ a,button{touch-action:manipulation}
     feedback.textContent = '';
     renderOrder();
   });
+  document.getElementById('gift-wrap').addEventListener('change', function(e){
+    presente = !!e.target.checked && productCount() > 0;
+    feedback.textContent = '';
+    renderOrder();
+  });
   sendBtn.addEventListener('click', function(e){
-    if (total() === 0){
+    if (productCount() === 0){
       e.preventDefault();
       feedback.textContent = 'Escolhe pelo menos uma coisinha primeiro 🍎📌';
     }
@@ -1600,16 +1641,18 @@ a,button{touch-action:manipulation}
     priceGeleia: PRICE_GELEIA,
     priceBroche: PRICE_BROCHE,
     priceBrochePair: PRICE_BROCHE_PAIR,
+    pricePresente: PRICE_PRESENTE,
     state: function(){
       var list = pickedList();
       return {
         geleia: geleia,
         pessego: pessego,
         picked: list,
-        count: geleia + pessego + list.length,
+        presente: presente && productCount() > 0,
+        count: geleia + pessego + list.length + (presente && productCount() > 0 ? 1 : 0),
         brocheTotal: brocheTotal(list.length),
         total: total(),
-        checkout: total() > 0 ? waLink(message()) : null
+        checkout: productCount() > 0 ? waLink(message()) : null
       };
     },
     toggleBroche: function(i){
@@ -1631,6 +1674,12 @@ a,button{touch-action:manipulation}
       feedback.textContent = '';
       renderOrder();
       return pessego;
+    },
+    setPresente: function(v){
+      presente = !!v && productCount() > 0;
+      feedback.textContent = '';
+      renderOrder();
+      return presente;
     }
   };
 
@@ -3732,6 +3781,13 @@ a,button{touch-action:manipulation}
         + '<div class="bi-info"><strong>' + esc(b[0]) + '</strong><span>broche · ' + money(shop.priceBroche) + '</span></div>'
         + '<button type="button" class="bi-rm" data-basket-remove="' + i + '" aria-label="Tirar o broche ' + esc(b[0]) + ' da cesta">×</button></div>';
     });
+    if (st.geleia + st.pessego + st.picked.length > 0){
+      html += '<div class="basket-item"><span class="bi-ico" aria-hidden="true">🎁</span>'
+        + '<div class="bi-info"><strong>Meu empacotamento de presente</strong>'
+        + '<span>caixinha ou saquinho bonito, com lacinho e cartãozinho escrito à mão · + ' + money(shop.pricePresente) + '</span></div>'
+        + '<button type="button" class="basket-gift-btn" data-basket-presente aria-pressed="' + st.presente + '">'
+        + (st.presente ? 'embalado ✓ tirar' : 'quero embalar 🎁') + '</button></div>';
+    }
     box.innerHTML = html || '<p class="gp-empty">Sua cestinha tá vazia 🧺<br>Anda pela lojinha e põe umas coisinhas nela!</p>';
     document.getElementById('basket-total').textContent = money(st.total);
     var note = document.getElementById('basket-note');
@@ -3752,6 +3808,12 @@ a,button{touch-action:manipulation}
         var before = shop.state().geleia;
         var now = shop.setGeleia(before + parseInt(btn.getAttribute('data-basket-geleia'), 10));
         sfx(now > before ? 'add' : 'remove');
+      });
+    });
+    box.querySelectorAll('[data-basket-presente]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var now = shop.setPresente(!shop.state().presente);
+        sfx(now ? 'add' : 'remove');
       });
     });
     box.querySelectorAll('[data-basket-pessego]').forEach(function(btn){
